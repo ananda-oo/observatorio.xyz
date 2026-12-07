@@ -71,6 +71,17 @@ td.n .dot{display:inline-block;margin-right:7px}
 .dash{color:var(--muted)}
 .tot{color:var(--muted);white-space:nowrap}
 .cards.one{grid-template-columns:1fr}
+h4{margin:14px 0 4px;font-size:13px;font-weight:600;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+h4 span{font-weight:400}
+.vgrid h4{grid-column:1/-1}
+.lab.none{opacity:.45}
+.track.none,.vcol.none{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--soft) 6px 12px)}
+.ax i:first-child{transform:none}
+.tt{color:var(--muted);font-size:12px;white-space:nowrap;padding-right:4px}
+tr.g1 td{border-bottom:0;padding-bottom:3px}
+tr.g2 td{padding-top:3px}
+td[rowspan]{vertical-align:middle}
+.pill{margin:0}
 .vscroll{overflow-x:auto;padding-bottom:8px}
 .vgrid{display:grid;column-gap:6px;row-gap:4px;min-width:max-content;width:100%}
 .vh{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;padding:2px 2px 6px;overflow:hidden;white-space:nowrap}
@@ -224,6 +235,88 @@ function weekFlip(list) {
   return '<div class="scroll"><table style="min-width:' + (90 + list.length * 110) + 'px"><thead>' + head + '</thead><tbody>' + body + foot + '</tbody></table></div>';
 }
 
+const PANELS = [{n:'Manhã',a:510,b:780,hs:[9,10,11,12,13]},{n:'Tarde',a:780,b:1080,hs:[13,14,15,16,17,18]}];
+const shiftsIn = (d, p, i) => (D.shifts[d.k][p] || []).filter(r => (span(r)[0] < 780) === (i === 0));
+
+function alignedH(list) {
+  return DAYS.filter(d => days.has(d.k)).map(d => {
+    const body = PANELS.map((P, i) => {
+      const w = P.b - P.a, x = h => ((h * 60 - P.a) / w * 100);
+      const ax = '<div></div><div class="ax">' + P.hs.map(h => '<i style="left:' + x(h) + '%">' + h + 'h</i>').join('') + '</div>';
+      const lines = P.hs.map(h => '<u style="left:' + x(h) + '%"></u>').join('');
+      let n = 0;
+      const rows = list.map(p => {
+        const rs = shiftsIn(d, p, i); if (rs.length) n++;
+        const bars = rs.map(r => { const [a, b] = span(r);
+          return '<div class="bar" title="' + nice(p) + ' · ' + r.replace('-', '–') + '" style="left:' + ((a - P.a) / w * 100) + '%;width:' + ((b - a) / w * 100) + '%">' + r.replace('-', '–') + '</div>'; }).join('');
+        const z = rs.length ? '' : ' none';
+        return '<div class="lab' + z + '" style="--c:' + col(p) + '"><span class="dot"></span>' + nice(p) + '</div><div class="track' + z + '" style="--c:' + col(p) + '">' + lines + bars + '</div>';
+      }).join('');
+      return '<h4>' + P.n + '<span>' + n + ' de ' + list.length + '</span></h4><div class="tl">' + ax + rows + '</div>';
+    }).join('');
+    return '<section class="card"><h3>' + d.l + '</h3>' + body + '</section>';
+  }).join('');
+}
+
+function alignedV(list) {
+  const cols = 'grid-template-columns:44px repeat(' + list.length + ',minmax(68px,1fr))';
+  const heads = list.map(p => '<div class="vh" style="--c:' + col(p) + '"><span class="dot"></span>' + nice(p) + '</div>').join('');
+  return DAYS.filter(d => days.has(d.k)).map(d => {
+    const body = PANELS.map((P, i) => {
+      const H = (P.b - P.a) * PX, y = h => (h * 60 - P.a) * PX;
+      const lines = P.hs.map(h => '<u style="top:' + y(h) + 'px"></u>').join('');
+      const axis = '<div class="vax" style="height:' + H + 'px">' + P.hs.map(h => '<i style="top:' + y(h) + 'px">' + h + 'h</i>').join('') + '</div>';
+      const cs = list.map(p => {
+        const rs = shiftsIn(d, p, i);
+        return '<div class="vcol' + (rs.length ? '' : ' none') + '" style="--c:' + col(p) + ';height:' + H + 'px">' + lines + rs.map(r => { const [a, b] = span(r);
+          return '<div class="vbar" title="' + nice(p) + ' · ' + r.replace('-', '–') + '" style="top:' + ((a - P.a) * PX) + 'px;height:' + ((b - a) * PX) + 'px">' + r.split('-').join('<br>') + '</div>'; }).join('') + '</div>';
+      }).join('');
+      return '<h4>' + P.n + '</h4>' + axis + cs;
+    }).join('');
+    return '<section class="card"><h3>' + d.l + '</h3><div class="vscroll"><div class="vgrid" style="' + cols + '"><div></div>' + heads + body + '</div></div></section>';
+  }).join('');
+}
+
+const range = r => r.replace('-', '–');
+const cell = rs => '<span class="pill">' + rs.map(range).join(' ') + '</span>';
+const addMin = (rs, acc) => rs.reduce((s, r) => { const [a, b] = span(r); return s + b - a; }, acc);
+
+function weekAligned(list) {
+  const ds = DAYS.filter(d => days.has(d.k));
+  const head = '<tr><th>Pessoa</th><th></th>' + ds.map(d => '<th>' + d.l.replace('-feira', '') + '</th>').join('') + '<th>Total</th></tr>';
+  const body = list.map(p => {
+    let tot = 0;
+    const line = i => ds.map(d => {
+      const rs = shiftsIn(d, p, i);
+      if (!rs.length) return '<td class="dash">–</td>';
+      tot = addMin(rs, tot);
+      return '<td>' + cell(rs) + '</td>';
+    }).join('');
+    const m = line(0), t = line(1), c = ' style="--c:' + col(p) + '"';
+    return '<tr class="g1"' + c + '><td class="n" rowspan="2"><span class="dot"></span>' + nice(p) + '</td><td class="tt">Manhã</td>' + m +
+      '<td class="tot" rowspan="2">' + hrs(tot) + '</td></tr><tr class="g2"' + c + '><td class="tt">Tarde</td>' + t + '</tr>';
+  }).join('');
+  return '<div class="scroll"><table style="min-width:' + (200 + ds.length * 120) + 'px"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
+}
+
+function weekFlipAligned(list) {
+  const ds = DAYS.filter(d => days.has(d.k)), tot = {};
+  list.forEach(p => tot[p] = 0);
+  const head = '<tr><th>Dia</th><th></th>' + list.map(p => '<th style="--c:' + col(p) + '"><span class="dot" style="display:inline-block;margin-right:6px"></span>' + nice(p) + '</th>').join('') + '</tr>';
+  const body = ds.map(d => {
+    const line = i => list.map(p => {
+      const rs = shiftsIn(d, p, i);
+      if (!rs.length) return '<td class="dash">–</td>';
+      tot[p] = addMin(rs, tot[p]);
+      return '<td style="--c:' + col(p) + '">' + cell(rs) + '</td>';
+    }).join('');
+    const m = line(0), t = line(1);
+    return '<tr class="g1"><td class="n" rowspan="2">' + d.l.replace('-feira', '') + '</td><td class="tt">Manhã</td>' + m + '</tr><tr class="g2"><td class="tt">Tarde</td>' + t + '</tr>';
+  }).join('');
+  const foot = '<tr><td class="n">Total</td><td></td>' + list.map(p => '<td class="tot">' + hrs(tot[p]) + '</td>').join('') + '</tr>';
+  return '<div class="scroll"><table style="min-width:' + (130 + list.length * 110) + 'px"><thead>' + head + '</thead><tbody>' + body + foot + '</tbody></table></div>';
+}
+
 function renderMain() {
   const list = shown();
   $('#sub').textContent = 'Semestre 2026-2 · ' + list.length + ' de ' + D.people.length + ' pessoas';
@@ -232,8 +325,8 @@ function renderMain() {
     return;
   }
   $('#main').innerHTML = view === 'tl'
-    ? '<div class="cards' + (flip ? ' one' : '') + '">' + (flip ? timelineFlip(list) : timeline(list)) + '</div>'
-    : (flip ? weekFlip(list) : week(list));
+    ? '<div class="cards' + (flip ? ' one' : '') + '">' + (flip ? alignedV(list) : alignedH(list)) + '</div>'
+    : (flip ? weekFlipAligned(list) : weekAligned(list));
 }
 
 function renderAll() { renderDays(); renderPeople(); renderMain(); }

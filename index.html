@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horários da equipe 2026-2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4f6f9;--surface:#fff;--ink:#222b38;--muted:#667284;--line:#e2e6ed;--accent:#3d5a88;--accent-ink:#fff;--soft:#eef1f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181e;--surface:#1c2129;--ink:#e8ebf0;--muted:#98a2b2;--line:#2b323d;--accent:#8fb0e6;--accent-ink:#10151c;--soft:#232a34}}
+:root[data-theme="dark"]{--bg:#14181e;--surface:#1c2129;--ink:#e8ebf0;--muted:#98a2b2;--line:#2b323d;--accent:#8fb0e6;--accent-ink:#10151c;--soft:#232a34}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+h1{font-size:24px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:2px 0 0}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;color:var(--muted);font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.days{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.day{border:1px solid var(--line);background:var(--surface);padding:7px 14px;border-radius:999px;font-weight:500}
+.day[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+.layout{display:grid;gap:16px}
+@media (min-width:860px){.layout{grid-template-columns:250px 1fr;align-items:start}}
+aside{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+aside h2{font-size:14px;margin:0 0 10px;font-weight:600}
+.search{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:10px}
+.bulk{display:flex;gap:12px;margin-bottom:8px;font-size:13px}
+.bulk button{border:0;background:none;color:var(--accent);padding:0;text-decoration:underline}
+.plist{display:flex;flex-wrap:wrap;gap:6px}
+@media (min-width:860px){.plist{flex-direction:column;flex-wrap:nowrap;gap:2px}}
+.p{display:flex;align-items:center;gap:4px;border-radius:10px}
+.p .tog{flex:1;display:flex;align-items:center;gap:9px;border:0;background:transparent;padding:6px 8px;border-radius:10px;text-align:left}
+.p .tog:hover{background:var(--soft)}
+.box{width:16px;height:16px;border-radius:5px;border:2px solid var(--c);flex:none}
+.p .tog[aria-pressed="true"] .box{background:var(--c)}
+.p .tog[aria-pressed="false"]{color:var(--muted)}
+.only{border:0;background:none;color:var(--muted);font-size:12px;padding:4px 6px;border-radius:8px}
+.only:hover{background:var(--soft);color:var(--ink)}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;min-width:0}
+.card h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3 span{font-size:13px;font-weight:400;color:var(--muted)}
+.tl{display:grid;grid-template-columns:86px 1fr;align-items:center;row-gap:4px}
+.ax{position:relative;height:18px;font-size:11px;color:var(--muted)}
+.ax i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.ax i:last-child{transform:translateX(-100%)}
+.lab{display:flex;align-items:center;gap:6px;font-weight:500;font-size:13px;overflow:hidden;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.track{position:relative;height:32px}
+.track u{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:8px;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 26%,var(--surface));font-size:11px;font-weight:600;display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.off{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px}
+th{font-weight:600;color:var(--muted);font-size:13px}
+tr:last-child td{border-bottom:0}
+td.n{font-weight:600;white-space:nowrap}
+td.n .dot{display:inline-block;margin-right:7px}
+.pill{display:block;margin:0 0 4px;padding:3px 8px;border-radius:7px;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 26%,var(--surface));font-weight:500;white-space:nowrap;width:max-content}
+.pill:last-child{margin:0}
+.dash{color:var(--muted)}
+.tot{color:var(--muted);white-space:nowrap}
+.cards.one{grid-template-columns:1fr}
+.vscroll{overflow-x:auto;padding-bottom:8px}
+.vgrid{display:grid;column-gap:6px;row-gap:4px;min-width:max-content;width:100%}
+.vh{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;padding:2px 2px 6px;overflow:hidden;white-space:nowrap}
+.vax{position:relative;font-size:11px;color:var(--muted)}
+.vax i{position:absolute;right:6px;font-style:normal;transform:translateY(-50%)}
+.vcol{position:relative;border:1px solid var(--line);border-radius:8px}
+.vcol u{position:absolute;left:0;right:0;height:1px;background:var(--line)}
+.vbar{position:absolute;left:3px;right:3px;border-radius:8px;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 26%,var(--surface));font-size:11px;font-weight:600;line-height:1.3;padding:5px 6px;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Horários da equipe</h1>
+      <p class="sub" id="sub">Semestre 2026-2</p>
+    </div>
+    <div class="seg" role="group" aria-label="Modo de visualização">
+      <button data-v="tl" aria-pressed="true">Linha do tempo</button>
+      <button data-v="wk" aria-pressed="false">Semana</button></div><div class="seg"><button id="flip" aria-pressed="false" title="Troca linhas por colunas">Inverter eixos</button>
+    </div>
+  </header>
+
+  <div class="days" id="days" role="group" aria-label="Dias da semana"></div>
+  <p class="hint">Toque num dia para vê-lo sozinho e em outros para juntar vários. “Todos” mostra a semana inteira.</p>
+
+  <div class="layout">
+    <aside>
+      <h2>Pessoas</h2>
+      <input class="search" id="q" type="search" placeholder="Buscar por nome" aria-label="Buscar por nome" autocomplete="off">
+      <div class="bulk"><button id="all">Marcar todas</button><button id="none">Limpar</button></div>
+      <div class="plist" id="plist"></div>
+    </aside>
+    <main id="main"></main>
+  </div>
+</div>
+
+<script>
+const D = {"people": ["ANDRÉS", "LUCIANO", "AMANDA", "ANANDA", "CONSTANZA", "JÚLIA", "JULIANA", "MEREHAN", "GONZALO", "SANTIAGO"], "shifts": {"SEG": {"ANDRÉS": ["09:00-13:00", "14:00-18:00"], "LUCIANO": ["09:00-13:00", "14:00-18:00"], "AMANDA": ["09:00-13:00", "14:00-18:00"], "ANANDA": ["08:30-12:30"], "CONSTANZA": ["09:00-13:00", "14:00-18:00"], "JÚLIA": ["09:00-13:00", "14:00-18:00"], "JULIANA": ["08:30-13:00", "14:00-15:30"], "MEREHAN": ["09:00-13:00", "14:00-18:00"], "GONZALO": ["14:00-18:00"], "SANTIAGO": ["13:00-18:00"]}, "TER": {"ANDRÉS": ["14:00-18:00"], "LUCIANO": ["09:00-13:00", "14:00-18:00"], "AMANDA": ["09:00-13:00", "14:00-18:00"], "ANANDA": ["14:00-18:00"], "CONSTANZA": ["14:00-18:00"], "JÚLIA": ["09:00-13:00", "14:00-18:00"], "JULIANA": ["11:00-13:00", "14:00-15:30"], "MEREHAN": ["14:00-18:00"], "GONZALO": ["14:00-18:00"], "SANTIAGO": ["13:00-18:00"]}, "QUA": {"ANDRÉS": ["09:00-13:00", "14:00-18:00"], "LUCIANO": ["09:00-13:00", "14:00-18:00"], "AMANDA": ["09:00-13:00", "14:00-18:00"], "ANANDA": ["08:30-12:30"], "CONSTANZA": ["14:00-18:00"], "JÚLIA": ["14:00-18:00"], "JULIANA": ["08:30-13:00", "14:00-15:30"], "MEREHAN": ["14:00-18:00"], "GONZALO": ["14:00-18:00"], "SANTIAGO": ["13:00-18:00"]}, "QUI": {"ANDRÉS": ["14:00-18:00"], "LUCIANO": ["09:00-13:00", "14:00-18:00"], "AMANDA": ["09:00-13:00", "14:00-18:00"], "ANANDA": ["14:00-18:00"], "CONSTANZA": ["14:00-18:00"], "JÚLIA": ["09:00-13:00", "14:00-18:00"], "JULIANA": ["08:30-13:00", "14:00-15:30"], "MEREHAN": ["14:00-18:00"], "GONZALO": ["14:00-18:00"], "SANTIAGO": ["13:00-18:00"]}, "SEX": {"ANDRÉS": ["09:00-13:00", "14:00-18:00"], "LUCIANO": ["09:00-13:00", "14:00-18:00"], "AMANDA": ["09:00-13:00", "14:00-18:00"], "ANANDA": ["08:30-12:30"], "CONSTANZA": ["14:00-18:00"], "JÚLIA": ["09:00-13:00"], "JULIANA": ["08:30-13:00", "14:00-15:30"], "MEREHAN": ["14:00-18:00"], "GONZALO": ["14:00-18:00"], "SANTIAGO": ["13:00-18:00"]}}};
+const DAYS = [
+  {k:'SEG',s:'Seg',l:'Segunda-feira'},{k:'TER',s:'Ter',l:'Terça-feira'},
+  {k:'QUA',s:'Qua',l:'Quarta-feira'},{k:'QUI',s:'Qui',l:'Quinta-feira'},{k:'SEX',s:'Sex',l:'Sexta-feira'}
+];
+const HUES = {'ANDRÉS':215,'LUCIANO':100,'AMANDA':182,'ANANDA':270,'CONSTANZA':145,'JÚLIA':320,'JULIANA':55,'MEREHAN':240,'GONZALO':28,'SANTIAGO':355};
+const MIN0 = 510, SPAN = 570;
+const $ = s => document.querySelector(s);
+const nice = n => n.charAt(0) + n.slice(1).toLowerCase();
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const tm = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const span = r => { const [a, b] = r.split('-'); return [tm(a), tm(b)]; };
+const col = p => 'hsl(' + (HUES[p] ?? 200) + ' 52% 58%)';
+const hrs = m => (+(m / 60).toFixed(1)) + 'h';
+
+let days = new Set(DAYS.map(d => d.k));
+let sel = new Set(D.people);
+let q = '', view = 'tl', flip = false;
+
+function matches() { const n = norm(q.trim()); return D.people.filter(p => norm(p).includes(n)); }
+function shown() { return matches().filter(p => sel.has(p)); }
+
+function renderDays() {
+  const all = days.size === DAYS.length;
+  $('#days').innerHTML =
+    '<button class="day" data-d="ALL" aria-pressed="' + all + '">Todos</button>' +
+    DAYS.map(d => '<button class="day" data-d="' + d.k + '" aria-pressed="' + (!all && days.has(d.k)) + '">' + d.s + '</button>').join('');
+}
+
+function renderPeople() {
+  const list = matches();
+  $('#plist').innerHTML = list.length ? list.map(p =>
+    '<div class="p" style="--c:' + col(p) + '">' +
+    '<button class="tog" data-p="' + p + '" aria-pressed="' + sel.has(p) + '"><span class="box"></span>' + nice(p) + '</button>' +
+    '<button class="only" data-only="' + p + '" title="Ver só ' + nice(p) + '">só</button></div>').join('')
+    : '<p class="dash" style="margin:4px 8px">Ninguém com esse nome.</p>';
+}
+
+function ticks() {
+  let s = '';
+  for (let h = 9; h <= 18; h++) s += '<u style="left:' + ((h * 60 - MIN0) / SPAN * 100) + '%"></u>';
+  return s;
+}
+
+function timeline(list) {
+  const axis = '<div></div><div class="ax">' + [9,10,11,12,13,14,15,16,17,18].map(h =>
+    '<i style="left:' + ((h * 60 - MIN0) / SPAN * 100) + '%">' + h + 'h</i>').join('') + '</div>';
+  return DAYS.filter(d => days.has(d.k)).map(d => {
+    const work = list.filter(p => D.shifts[d.k][p]);
+    const off = list.filter(p => !D.shifts[d.k][p]);
+    const rows = work.map(p => {
+      const bars = D.shifts[d.k][p].map(r => {
+        const [a, b] = span(r);
+        return '<div class="bar" title="' + nice(p) + ' · ' + r.replace('-', '–') + '" style="left:' + ((a - MIN0) / SPAN * 100) +
+          '%;width:' + ((b - a) / SPAN * 100) + '%">' + r.replace('-', '–') + '</div>';
+      }).join('');
+      return '<div class="lab" style="--c:' + col(p) + '"><span class="dot"></span>' + nice(p) +
+        '</div><div class="track" style="--c:' + col(p) + '">' + ticks() + bars + '</div>';
+    }).join('');
+    return '<section class="card"><h3>' + d.l + '<span>' + work.length + (work.length === 1 ? ' pessoa' : ' pessoas') + '</span></h3>' +
+      (work.length ? '<div class="tl">' + axis + rows + '</div>' : '<p class="dash">Ninguém da seleção trabalha neste dia.</p>') +
+      (off.length && work.length ? '<p class="off">Fora neste dia: ' + off.map(nice).join(', ') + '</p>' : '') + '</section>';
+  }).join('');
+}
+
+function week(list) {
+  const ds = DAYS.filter(d => days.has(d.k));
+  const head = '<tr><th>Pessoa</th>' + ds.map(d => '<th>' + d.l.replace('-feira', '') + '</th>').join('') + '<th>Total</th></tr>';
+  const body = list.map(p => {
+    let tot = 0;
+    const cells = ds.map(d => {
+      const rs = D.shifts[d.k][p];
+      if (!rs) return '<td class="dash">–</td>';
+      rs.forEach(r => { const [a, b] = span(r); tot += b - a; });
+      return '<td>' + rs.map(r => '<span class="pill">' + r.replace('-', '–') + '</span>').join('') + '</td>';
+    }).join('');
+    return '<tr style="--c:' + col(p) + '"><td class="n"><span class="dot"></span>' + nice(p) + '</td>' + cells + '<td class="tot">' + hrs(tot) + '</td></tr>';
+  }).join('');
+  return '<div class="scroll"><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
+}
+
+const PX = 0.85;
+function timelineFlip(list) {
+  const H = SPAN * PX, hours = [9,10,11,12,13,14,15,16,17,18];
+  const y = h => (h * 60 - MIN0) * PX;
+  const lines = hours.map(h => '<u style="top:' + y(h) + 'px"></u>').join('');
+  const axis = '<div class="vax" style="height:' + H + 'px">' + hours.map(h => '<i style="top:' + y(h) + 'px">' + h + 'h</i>').join('') + '</div>';
+  return DAYS.filter(d => days.has(d.k)).map(d => {
+    const work = list.filter(p => D.shifts[d.k][p]);
+    const off = list.filter(p => !D.shifts[d.k][p]);
+    const head = '<h3>' + d.l + '<span>' + work.length + (work.length === 1 ? ' pessoa' : ' pessoas') + '</span></h3>';
+    if (!work.length) return '<section class="card">' + head + '<p class="dash">Ninguém da seleção trabalha neste dia.</p></section>';
+    const heads = work.map(p => '<div class="vh" style="--c:' + col(p) + '"><span class="dot"></span>' + nice(p) + '</div>').join('');
+    const cols = work.map(p => '<div class="vcol" style="--c:' + col(p) + ';height:' + H + 'px">' + lines +
+      D.shifts[d.k][p].map(r => { const [a, b] = span(r);
+        return '<div class="vbar" title="' + nice(p) + ' · ' + r.replace('-', '–') + '" style="top:' + ((a - MIN0) * PX) + 'px;height:' + ((b - a) * PX) + 'px">' + r.split('-').join('<br>') + '</div>'; }).join('') + '</div>').join('');
+    return '<section class="card">' + head + '<div class="vscroll"><div class="vgrid" style="grid-template-columns:44px repeat(' + work.length + ',minmax(68px,1fr))"><div></div>' + heads + axis + cols + '</div></div>' +
+      (off.length ? '<p class="off">Fora neste dia: ' + off.map(nice).join(', ') + '</p>' : '') + '</section>';
+  }).join('');
+}
+
+function weekFlip(list) {
+  const ds = DAYS.filter(d => days.has(d.k)), tot = {};
+  list.forEach(p => tot[p] = 0);
+  const head = '<tr><th>Dia</th>' + list.map(p => '<th style="--c:' + col(p) + '"><span class="dot" style="display:inline-block;margin-right:6px"></span>' + nice(p) + '</th>').join('') + '</tr>';
+  const body = ds.map(d => '<tr><td class="n">' + d.l.replace('-feira', '') + '</td>' + list.map(p => {
+    const rs = D.shifts[d.k][p];
+    if (!rs) return '<td class="dash">–</td>';
+    rs.forEach(r => { const [a, b] = span(r); tot[p] += b - a; });
+    return '<td style="--c:' + col(p) + '">' + rs.map(r => '<span class="pill">' + r.replace('-', '–') + '</span>').join('') + '</td>';
+  }).join('') + '</tr>').join('');
+  const foot = '<tr><td class="n">Total</td>' + list.map(p => '<td class="tot">' + hrs(tot[p]) + '</td>').join('') + '</tr>';
+  return '<div class="scroll"><table style="min-width:' + (90 + list.length * 110) + 'px"><thead>' + head + '</thead><tbody>' + body + foot + '</tbody></table></div>';
+}
+
+function renderMain() {
+  const list = shown();
+  $('#sub').textContent = 'Semestre 2026-2 · ' + list.length + ' de ' + D.people.length + ' pessoas';
+  if (!list.length) {
+    $('#main').innerHTML = '<div class="empty">Nenhuma pessoa na tela. Marque alguém na lista ao lado ou limpe a busca.</div>';
+    return;
+  }
+  $('#main').innerHTML = view === 'tl'
+    ? '<div class="cards' + (flip ? ' one' : '') + '">' + (flip ? timelineFlip(list) : timeline(list)) + '</div>'
+    : (flip ? weekFlip(list) : week(list));
+}
+
+function renderAll() { renderDays(); renderPeople(); renderMain(); }
+
+$('#days').addEventListener('click', e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  const k = b.dataset.d, all = days.size === DAYS.length;
+  if (k === 'ALL') days = new Set(DAYS.map(d => d.k));
+  else if (all) days = new Set([k]);
+  else if (days.has(k)) { days.delete(k); if (!days.size) days = new Set(DAYS.map(d => d.k)); }
+  else days.add(k);
+  renderDays(); renderMain();
+});
+$('#plist').addEventListener('click', e => {
+  const t = e.target.closest('[data-p]'), o = e.target.closest('[data-only]');
+  if (t) { sel.has(t.dataset.p) ? sel.delete(t.dataset.p) : sel.add(t.dataset.p); }
+  else if (o) { sel = new Set([o.dataset.only]); }
+  else return;
+  renderPeople(); renderMain();
+});
+$('#q').addEventListener('input', e => { q = e.target.value; renderPeople(); renderMain(); });
+$('#all').addEventListener('click', () => { sel = new Set(D.people); renderPeople(); renderMain(); });
+$('#none').addEventListener('click', () => { sel = new Set(); renderPeople(); renderMain(); });
+document.querySelector('.seg').addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  view = b.dataset.v;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderMain();
+});
+$('#flip').addEventListener('click', e => { flip = !flip; e.currentTarget.setAttribute('aria-pressed', flip); renderMain(); });
+renderAll();
+</script>
+</body>
+</html>
